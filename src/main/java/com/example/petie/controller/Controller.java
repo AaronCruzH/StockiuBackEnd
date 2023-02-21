@@ -2,6 +2,7 @@ package com.example.petie.controller;
 
 import com.example.petie.model.Usuario;
 import com.example.petie.services.getUsersImpl;
+import io.swagger.annotations.ApiOperation;
 import jakarta.persistence.Id;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,7 @@ public class Controller {
 
     private getUsersImpl getUsersImpl;
 
+    @ApiOperation(value = "Saves or Update applications to the systems")
 
     @GetMapping("/sayHI")
     public String sayHello() {
