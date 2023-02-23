@@ -7,12 +7,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
+
+@Repository()
 public class PetieRepositoryImp implements Petierepository {
+
 
 
     @Override
@@ -45,13 +49,16 @@ public class PetieRepositoryImp implements Petierepository {
 
     }
 
-    @Override
-    public Usuario getOne(Long aLong) {
-        return null;
-    }
+ @Override
+ public Usuario getOne(Long aLong) {
+  return null;
+ }
 
-    @Override
+
+ @Override
     public Usuario getById(Long aLong) {
+
+
         return null;
     }
 
@@ -112,11 +119,14 @@ public class PetieRepositoryImp implements Petierepository {
 
     @Override
     public boolean existsById(Long aLong) {
+
         return false;
     }
 
+
     @Override
     public List<Usuario> findAll() {
+
         return null;
     }
 
