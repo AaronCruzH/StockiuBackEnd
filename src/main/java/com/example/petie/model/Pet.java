@@ -18,6 +18,15 @@ public class Pet {
 
     @Column(name = "owner")
     private String owner;
+
+    public String getSpecies() {
+        return species;
+    }
+
+    public void setSpecies(String species) {
+        this.species = species;
+    }
+
     @Column(name = "species")
     private String species;
 
@@ -99,7 +108,7 @@ public class Pet {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Pet pet = (Pet) o;
-        return Objects.equals(id, pet.id) && Objects.equals(name, pet.name) && Objects.equals(owner, pet.owner) && Objects.equals(sex, pet.sex);
+        return Objects.equals(id, pet.id) && Objects.equals(name, pet.name) && Objects.equals(owner, pet.owner)&&Objects.equals(species,pet.species) && Objects.equals(sex, pet.sex);
     }
 
 

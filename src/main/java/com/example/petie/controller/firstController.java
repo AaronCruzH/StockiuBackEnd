@@ -32,10 +32,10 @@ public class firstController {
 
     @GetMapping("/pet/{id}")
     public ResponseEntity<Pet> getPetById(@PathVariable("id") long id) {
-        Optional<Pet> usuarioData = petieRepository.findById((Long) id);
+        Optional<Pet> petData = petieRepository.findById((Long) id);
 
-        if (usuarioData.isPresent()) {
-            return new ResponseEntity<>(usuarioData.get(), HttpStatus.OK);
+        if (petData.isPresent()) {
+            return new ResponseEntity<>(petData.get(), HttpStatus.OK);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
