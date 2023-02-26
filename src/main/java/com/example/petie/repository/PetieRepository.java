@@ -2,15 +2,15 @@
 package com.example.petie.repository;
 
 
+import com.example.petie.model.Pet;
 import com.example.petie.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
-@Repository
-public interface Petierepository extends JpaRepository <Usuario,Long> {
 
+public interface PetieRepository extends JpaRepository<Pet, Long> {
 
+    List<Pet> findByName(String name);
 }
 
 

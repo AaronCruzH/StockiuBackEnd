@@ -23,7 +23,7 @@ public class PetieApplication {
 	@Bean
 	public Docket apiDocs() {
 		return new Docket(DocumentationType.SWAGGER_2).select()
-				.apis(RequestHandlerSelectors.basePackage("com.onair.applicationintake.controller"))
+				.apis(RequestHandlerSelectors.basePackage("com.example.petie.controller"))
 				.paths(PathSelectors.regex(".*"))
 				.build()
 				.apiInfo(new ApiInfo(
