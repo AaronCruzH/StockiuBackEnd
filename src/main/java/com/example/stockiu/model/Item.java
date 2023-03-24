@@ -24,6 +24,10 @@ public class Item {
         this.amount = amount;
         this.description = description;
     }
+
+    public Item() {
+    }
+
     @Override
     public String toString() {
         return "Item [measure_unit=" + measureUnit
