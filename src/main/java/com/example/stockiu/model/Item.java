@@ -25,9 +25,6 @@ public class Item {
         this.description = description;
     }
 
-    public Item() {
-    }
-
     @Override
     public String toString() {
         return "Item [measure_unit=" + measureUnit
