@@ -30,4 +30,20 @@ public class Item {
         return "Item [measure_unit=" + measureUnit
                 + ", amount=" + amount + ", description=" + description + "]";
     }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getMeasureUnit() {
+        return measureUnit;
+    }
+
+    public Integer getAmount() {
+        return amount;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }
