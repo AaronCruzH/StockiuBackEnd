@@ -11,8 +11,10 @@ public class WarehouseManagerTest {
     @DisplayName("WarehouseManager.toJSONString() Test")
     @Description("Checks is the method returns a valid JSON")
     void toJSONStringTest(){
-        WarehouseManager warehouseManager = new WarehouseManager(000001, "Alfonso Perez Cruz");
-        String warehouseManagerJSON = warehouseManager.toString();
-        assertEquals("{\"id\":000001,\"name\":\"Alfonso\"}", warehouseManagerJSON);
+        WarehouseManager warehouseManager = new WarehouseManager();
+        warehouseManager.setId("000001");
+        warehouseManager.setName("Alfonso Perez Cruz");
+        String warehouseManagerJSONString = warehouseManager.toJSONString();
+        assertEquals("{\"id\":000001,\"name\":\"Alfonso Perez Cruz\"}", warehouseManagerJSONString);
     }
 }
