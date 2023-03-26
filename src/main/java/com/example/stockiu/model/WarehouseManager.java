@@ -8,7 +8,7 @@ public class WarehouseManager {
     @Id
     private String id;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 6)
     private String name;
 
     public void setId(String id) {

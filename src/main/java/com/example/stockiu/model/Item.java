@@ -19,18 +19,6 @@ public class Item {
     @Column(name = "description", columnDefinition = "json", nullable = false, length = 99)
     private String description;
 
-    public Item(String measureUnit, Integer amount, String description) {
-        this.measureUnit = measureUnit;
-        this.amount = amount;
-        this.description = description;
-    }
-
-    @Override
-    public String toString() {
-        return "Item [measure_unit=" + measureUnit
-                + ", amount=" + amount + ", description=" + description + "]";
-    }
-
     public Integer getId() {
         return id;
     }
@@ -53,5 +41,17 @@ public class Item {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public void setMeasureUnit(String measureUnit) {
+        this.measureUnit = measureUnit;
+    }
+
+    public void setAmount(Integer amount) {
+        this.amount = amount;
+    }
+
+    public String toJSONString() {
+        return "{\"id\":"+this.id+",\"measureUnit\":\""+this.measureUnit+"\", \"amount\":"+this.amount+", \"description\":"+this.description+"}";
     }
 }

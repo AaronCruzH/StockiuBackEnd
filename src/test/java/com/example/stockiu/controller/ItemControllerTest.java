@@ -35,7 +35,10 @@ public class ItemControllerTest {
     @DisplayName("Create Item API Endpoint Test")
     @Description("Checks if the returned JSON has the sent parameters in a POST request")
     void saveItemTest() throws Exception {
-            Item item = new Item("kg", 33, "[]");
+            Item item = new Item();
+            item.setAmount(3);
+            item.setMeasureUnit("kilogramos");
+            item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
 
             given(itemService.saveItem(any(Item.class)))
                     .willAnswer((invocation) -> invocation.getArgument(0));

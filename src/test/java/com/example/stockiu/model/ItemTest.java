@@ -1,5 +1,6 @@
 package com.example.stockiu.model;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jdk.jfr.Description;
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.DisplayName;
@@ -9,11 +10,16 @@ import static org.hamcrest.CoreMatchers.instanceOf;
 
 public class ItemTest {
     @Test
-    @DisplayName("toString()")
-    @Description("toString method returns a String with the Item attributes")
-    void testItem() {
-        Item item = new Item("kg", 3, "[{\"nombre\":\"Puro Rancho Humilde\"}]");
-        MatcherAssert.assertThat(item.toString(), instanceOf(String.class));
-        assertEquals( "Item [measure_unit=kg, amount=3, description=[{\"nombre\":\"Puro Rancho Humilde\"}]]", item.toString() );
+    @DisplayName("Item.toJSONString()")
+    @Description("Validates if the method returns a String in JSON format with the Item attributes.")
+    void toJSONString() {
+        Item item = new Item();
+        item.setAmount(3);
+        item.setMeasureUnit("kilogramos");
+        item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
+        ObjectMapper objectMapper = new ObjectMapper();
+        String itemJSONString = item.toJSONString();
+        MatcherAssert.assertThat(itemJSONString, instanceOf(String.class));
+        assertEquals( "{\"id\":null,\"measureUnit\":\"kilogramos\", \"amount\":3, \"description\":{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}}", itemJSONString );
     }
 }

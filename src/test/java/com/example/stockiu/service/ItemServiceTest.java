@@ -35,7 +35,10 @@ public class ItemServiceTest {
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        item = new Item("kilogramos", 3, "{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
+        item = new Item();
+        item.setAmount(3);
+        item.setMeasureUnit("kilogramos");
+        item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
     }
 
     @Test
