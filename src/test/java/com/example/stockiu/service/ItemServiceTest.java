@@ -1,23 +1,25 @@
 package com.example.stockiu.service;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.BDDMockito.given;
+import static org.junit.jupiter.api.Assertions.*;
 
 import com.example.stockiu.model.Item;
 import com.example.stockiu.repository.ItemRepository;
 import com.example.stockiu.service.impl.ItemServiceImpl;
-import jdk.jfr.Description;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.test.annotation.Rollback;
 
+import java.util.Optional;
+
+import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.willReturn;
+import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class ItemServiceTest {
     @Mock
@@ -29,19 +31,28 @@ public class ItemServiceTest {
     private Item item;
 
     @BeforeEach
-    void setup() {
-        item = new Item("kg", 3, "Fierro");
+    public void setUp() {
+        MockitoAnnotations.initMocks(this);
+        item = new Item("kilogramos", 3, "{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
     }
 
     @Test
-    @DisplayName("ItemService.saveItem(Item) Test")
-    @Description("Checks if the create services works")
-    void testSaveItem() {
-
-        given(itemRepository.save(item)).willReturn(item);
-
+    public void testSaveItem() {
+        when(itemRepository.save(item)).thenReturn(item);
         Item savedItem = itemService.saveItem(item);
+        assertEquals(item, savedItem);
+    }
 
-        assertNotNull(savedItem);
+    @Test
+    public void testAddDescriptionProperty() throws JsonProcessingException {
+        String property = "color";
+        String propertyValue = "verde";
+        given(itemRepository.save(item)).willReturn(item);
+        when(itemRepository.findById(1L)).thenReturn(Optional.of(item));
+        Item updatedItem = itemService.addDescriptionProperty(1L, property, propertyValue);
+
+        assertNotNull(updatedItem);
+        String expectedDescription = "{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\",\"color\":\"verde\"}";
+        assertEquals(expectedDescription, updatedItem.getDescription());
     }
 }

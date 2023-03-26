@@ -10,7 +10,7 @@ public class Item {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "measure_unit", nullable = false, length = 9)
+    @Column(name = "measure_unit", nullable = false, length = 10)
     private String measureUnit;
 
     @Column(name = "amount", nullable = false)
@@ -35,6 +35,10 @@ public class Item {
         return id;
     }
 
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public String getMeasureUnit() {
         return measureUnit;
     }
@@ -45,5 +49,9 @@ public class Item {
 
     public String getDescription() {
         return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
