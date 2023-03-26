@@ -44,7 +44,7 @@ public class ItemServiceTest {
     @Test
     @DisplayName("ItemService.saveItem(Item) Test")
     @Description("Checks if ItemRepository.save(Item) works")
-    public void testSaveItem() {
+    public void saveItemTest() {
         when(itemRepository.save(item)).thenReturn(item);
         Item savedItem = itemService.saveItem(item);
         assertEquals(item, savedItem);
@@ -53,7 +53,7 @@ public class ItemServiceTest {
     @Test
     @DisplayName("ItemService.addDescriptionPropertie Test")
     @Description("Checks if the method adds a new description propertie")
-    public void testAddDescriptionProperty() throws JsonProcessingException {
+    public void addDescriptionPropertyTest() throws JsonProcessingException {
         String property = "color";
         String propertyValue = "verde";
         given(itemRepository.save(item)).willReturn(item);

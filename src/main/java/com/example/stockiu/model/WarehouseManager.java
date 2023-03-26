@@ -11,6 +11,14 @@ public class WarehouseManager {
     @Column(name = "name", nullable = false, length = 6)
     private String name;
 
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     public void setId(String id) {
         this.id = id;
     }

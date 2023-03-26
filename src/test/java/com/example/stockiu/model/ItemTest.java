@@ -11,8 +11,8 @@ import static org.hamcrest.CoreMatchers.instanceOf;
 public class ItemTest {
     @Test
     @DisplayName("Item.toJSONString()")
-    @Description("Validates if the method returns a String in JSON format with the Item attributes.")
-    void toJSONString() {
+    @Description("Validates if the method returns a String in JSON format with the Item attributes")
+    void toJSONStringTest() {
         Item item = new Item();
         item.setAmount(3);
         item.setMeasureUnit("kilogramos");

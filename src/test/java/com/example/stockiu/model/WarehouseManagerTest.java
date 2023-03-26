@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class WarehouseManagerTest {
     @Test
     @DisplayName("WarehouseManager.toJSONString() Test")
-    @Description("Checks is the method returns a valid JSON")
+    @Description("Validates if the method returns a String in JSON format with the WarehouseManager attributes.")
     void toJSONStringTest(){
         WarehouseManager warehouseManager = new WarehouseManager();
         warehouseManager.setId("000001");
