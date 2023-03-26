@@ -2,6 +2,7 @@ package com.example.stockiu.service;
 
 import com.example.stockiu.model.WarehouseManager;
 import com.example.stockiu.repository.WarehouseManagerRepository;
+import com.example.stockiu.service.impl.WarehouseManagerServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
