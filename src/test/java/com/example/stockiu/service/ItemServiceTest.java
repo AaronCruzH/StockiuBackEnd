@@ -8,12 +8,14 @@ import com.example.stockiu.service.impl.ItemServiceImpl;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.annotation.Description;
 
 import java.util.Optional;
 
@@ -37,6 +39,8 @@ public class ItemServiceTest {
     }
 
     @Test
+    @DisplayName("ItemService.saveItem(Item) Test")
+    @Description("Checks if ItemRepository.save(Item) works")
     public void testSaveItem() {
         when(itemRepository.save(item)).thenReturn(item);
         Item savedItem = itemService.saveItem(item);
@@ -44,6 +48,8 @@ public class ItemServiceTest {
     }
 
     @Test
+    @DisplayName("ItemService.addDescriptionPropertie Test")
+    @Description("Checks if the method adds a new description propertie")
     public void testAddDescriptionProperty() throws JsonProcessingException {
         String property = "color";
         String propertyValue = "verde";

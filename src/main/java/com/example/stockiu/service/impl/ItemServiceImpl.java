@@ -37,13 +37,13 @@ public class ItemServiceImpl implements ItemService {
             } else if (propertyValue instanceof String) {
                 ((ObjectNode) json).put(property, (String) propertyValue);
             } else {
-                throw new IllegalArgumentException("Tipo de dato no válido");
+                throw new IllegalArgumentException("Property Value is not valid");
             }
 
             item.setDescription(json.toString());
             return itemRepository.save(item);
         } else {
-            throw new EntityNotFoundException("No se encontró la entidad con el ID especificado");
+            throw new EntityNotFoundException("Item does not exist");
         }
     }
 }
