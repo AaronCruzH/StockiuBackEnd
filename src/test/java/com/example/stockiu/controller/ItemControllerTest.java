@@ -43,7 +43,7 @@ public class ItemControllerTest {
             given(itemService.saveItem(any(Item.class)))
                     .willAnswer((invocation) -> invocation.getArgument(0));
 
-            ResultActions response = mockMvc.perform(post("/api/items")
+            ResultActions response = mockMvc.perform(post("/api/Item")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(item)));
 
