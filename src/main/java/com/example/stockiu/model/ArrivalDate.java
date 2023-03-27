@@ -64,6 +64,10 @@ public class ArrivalDate {
         this.warehouseManagerId = warehouseManagerId;
     }
 
+    public void setItems(String items) {
+        this.items = items;
+    }
+
     public String toJSONString() {
         return "{\"date\":\"" + this.date + "\",\"items\":" + this.items + ",\"warehouseManagerId\":\""+this.warehouseManagerId+"\"}";
     }
