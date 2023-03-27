@@ -13,8 +13,8 @@ public class ListItemTest {
     void setupListTest() {
         ListItem listItem = new ListItem();
         listItem.setId(1);
-        listItem.setAmount(30);
+        listItem.setAmount(.033);
         assertEquals(1, listItem.getId());
-        assertEquals(30, listItem.getAmount());
+        assertEquals(.033, listItem.getAmount());
     }
 }
