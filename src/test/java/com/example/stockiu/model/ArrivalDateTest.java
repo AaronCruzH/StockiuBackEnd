@@ -20,24 +20,24 @@ public class ArrivalDateTest {
     public void testSerializationDeserialization() throws JsonProcessingException {
         ListItem item1 = new ListItem();
         item1.setId(1);
-        item1.setAmount(3);
+        item1.setAmount((float) 3);
 
         ListItem item2 = new ListItem();
         item2.setId(2);
-        item2.setAmount(3);
+        item2.setAmount((float) 3);
 
-        List<Item> items = Arrays.asList(item1, item2);
+        List<ListItem> items = Arrays.asList(item1, item2);
 
         LocalDateTime localDateTime = LocalDateTime.now();
 
         ArrivalDate arrivalDate = new ArrivalDate();
         arrivalDate.setDate(localDateTime);
-        arrivalDate.setWarehouseManager("000001");
+        arrivalDate.setWarehouseManagerId("000001");
         arrivalDate.setItems(items);
 
         ObjectMapper objectMapper = new ObjectMapper();
 
-        String expectedJSONString = "{\"date\":\"" + localDateTime + "\",\"items\":" + objectMapper.writeValueAsString(items) + ",\"warehouseManager\":\"000001\"}";
+        String expectedJSONString = "{\"date\":\"" + localDateTime + "\",\"items\":" + objectMapper.writeValueAsString(items) + ",\"warehouseManagerId\":\"000001\"}";
 
         assertEquals(expectedJSONString, arrivalDate.toJSONString());
     }
