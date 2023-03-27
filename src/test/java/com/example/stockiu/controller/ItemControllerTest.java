@@ -3,6 +3,7 @@ package com.example.stockiu.controller;
 import static org.hamcrest.CoreMatchers.is;
 import com.example.stockiu.model.Item;
 import com.example.stockiu.service.ItemService;
+import com.example.stockiu.service.WarehouseManagerService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jdk.jfr.Description;
 import org.junit.jupiter.api.DisplayName;
@@ -28,6 +29,8 @@ public class ItemControllerTest {
     private MockMvc mockMvc;
     @MockBean
     private ItemService itemService;
+    @MockBean
+    private WarehouseManagerService warehouseManagerService;
     @Autowired
     private ObjectMapper objectMapper;
 

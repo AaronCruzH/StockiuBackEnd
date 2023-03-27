@@ -1,9 +1,8 @@
 package com.example.stockiu.controller;
 
-import com.example.stockiu.model.Item;
 import com.example.stockiu.model.WarehouseManager;
+import com.example.stockiu.service.ItemService;
 import com.example.stockiu.service.WarehouseManagerService;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jdk.jfr.Description;
 import org.junit.jupiter.api.DisplayName;
@@ -29,6 +28,8 @@ public class WarehouseManagerControllerTest {
     private MockMvc mockMvc;
     @MockBean
     private WarehouseManagerService warehouseManagerService;
+    @MockBean
+    private ItemService itemService;
     @Autowired
     private ObjectMapper objectMapper;
 

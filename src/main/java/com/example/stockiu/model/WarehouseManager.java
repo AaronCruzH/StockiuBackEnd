@@ -6,9 +6,10 @@ import jakarta.persistence.*;
 @Table(name = "warehouse_manager")
 public class WarehouseManager {
     @Id
+    @Column(length = 6)
     private String id;
 
-    @Column(name = "name", nullable = false, length = 6)
+    @Column(name = "name", nullable = false)
     private String name;
 
     public String getId() {
