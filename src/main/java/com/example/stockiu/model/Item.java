@@ -14,7 +14,7 @@ public class Item {
     private String measureUnit;
 
     @Column(name = "amount", nullable = false)
-    private Integer amount;
+    private Float amount;
 
     @Column(name = "description", columnDefinition = "json", nullable = false, length = 99)
     private String description;
@@ -31,7 +31,7 @@ public class Item {
         return measureUnit;
     }
 
-    public Integer getAmount() {
+    public Float getAmount() {
         return amount;
     }
 
@@ -47,7 +47,7 @@ public class Item {
         this.measureUnit = measureUnit;
     }
 
-    public void setAmount(Integer amount) {
+    public void setAmount(Float amount) {
         this.amount = amount;
     }
 

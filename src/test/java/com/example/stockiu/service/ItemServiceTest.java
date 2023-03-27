@@ -36,7 +36,7 @@ public class ItemServiceTest {
     public void setUp() {
         MockitoAnnotations.initMocks(this);
         item = new Item();
-        item.setAmount(3);
+        item.setAmount((float) 3);
         item.setMeasureUnit("kilogramos");
         item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
     }

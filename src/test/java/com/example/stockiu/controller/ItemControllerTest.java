@@ -39,7 +39,7 @@ public class ItemControllerTest {
     @Description("Checks if the returned JSON has the sent parameters in a POST request")
     void saveItemTest() throws Exception {
             Item item = new Item();
-            item.setAmount(3);
+            item.setAmount((float) 3);
             item.setMeasureUnit("kilogramos");
             item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
 
@@ -53,7 +53,7 @@ public class ItemControllerTest {
             response.andDo(print())
                     .andExpect(status().isCreated())
                     .andExpect(jsonPath("$.measureUnit",is(item.getMeasureUnit())))
-                    .andExpect(jsonPath("$.amount",is(item.getAmount())))
+                    .andExpect(jsonPath("$.amount",is((double) item.getAmount())))
                     .andExpect(jsonPath("$.description",is(item.getDescription())));
 
     }

@@ -14,12 +14,12 @@ public class ItemTest {
     @Description("Validates if the method returns a String in JSON format with the Item attributes")
     void toJSONStringTest() {
         Item item = new Item();
-        item.setAmount(3);
+        item.setAmount((float) 3);
         item.setMeasureUnit("kilogramos");
         item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
         ObjectMapper objectMapper = new ObjectMapper();
         String itemJSONString = item.toJSONString();
         MatcherAssert.assertThat(itemJSONString, instanceOf(String.class));
-        assertEquals( "{\"id\":null,\"measureUnit\":\"kilogramos\", \"amount\":3, \"description\":{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}}", itemJSONString );
+        assertEquals( "{\"id\":null,\"measureUnit\":\"kilogramos\", \"amount\":3.0, \"description\":{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}}", itemJSONString );
     }
 }
