@@ -1,7 +1,5 @@
 package com.example.stockiu.model;
 
-import com.example.stockiu.model.Item;
-import com.example.stockiu.model.WarehouseManager;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import jakarta.persistence.*;
@@ -26,9 +24,6 @@ public class ArrivalDate {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "warehouse_manager_id", referencedColumnName = "id")
     private WarehouseManager warehouseManager;
-
-    @Column(name = "warehouse_manager_id", insertable = false, updatable = false)
-    private String warehouseManagerId;
 
     public LocalDateTime getDate() {
         return date;
@@ -56,12 +51,12 @@ public class ArrivalDate {
         }
     }
 
-    public String getWarehouseManagerId() {
-        return warehouseManagerId;
+    public WarehouseManager getWarehouseManager() {
+        return warehouseManager;
     }
 
-    public void setWarehouseManagerId(String warehouseManagerId) {
-        this.warehouseManagerId = warehouseManagerId;
+    public void setWarehouseManager(WarehouseManager warehouseManager) {
+        this.warehouseManager = warehouseManager;
     }
 
     public void setItems(String items) {
@@ -69,6 +64,6 @@ public class ArrivalDate {
     }
 
     public String toJSONString() {
-        return "{\"date\":\"" + this.date + "\",\"items\":" + this.items + ",\"warehouseManagerId\":\""+this.warehouseManagerId+"\"}";
+        return "{\"date\":\"" + this.date + "\",\"items\":" + this.items + ",\"warehouseManagerId\":\""+warehouseManager.getId()+"\"}";
     }
 }
