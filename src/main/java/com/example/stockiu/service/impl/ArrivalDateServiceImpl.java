@@ -35,4 +35,9 @@ public class ArrivalDateServiceImpl implements ArrivalDateService {
         });
         return arrivalDateRepository.save(arrivalDate);
     }
+
+    @Override
+    public Optional<ArrivalDate> getArrivalDateByDate(ArrivalDate arrivalDate) {
+        return arrivalDateRepository.findByDate(arrivalDate.getDate());
+    }
 }

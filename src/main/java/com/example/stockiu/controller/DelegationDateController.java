@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/DelegationDate")
 public class DelegationDateController {
@@ -21,6 +23,9 @@ public class DelegationDateController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Object saveArrivalDate(@RequestBody DelegationDate delegationDate) throws JsonProcessingException {
-        return objectMapper.readValue(delegationDateService.saveArrivalDate(delegationDate).toJSONString(), new TypeReference<Object>(){});
+        Optional<DelegationDate> searchedArrivalDate = delegationDateService.getDelegationDateByDate(delegationDate);
+        if (searchedArrivalDate.isPresent()) return objectMapper.readValue("{\"Error Message\":\"Error\"}", new TypeReference<Object>() {
+        });
+        return objectMapper.readValue(delegationDateService.saveDelegationDate(delegationDate).toJSONString(), new TypeReference<Object>(){});
     }
 }

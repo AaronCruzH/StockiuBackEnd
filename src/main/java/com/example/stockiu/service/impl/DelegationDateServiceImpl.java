@@ -21,7 +21,7 @@ public class DelegationDateServiceImpl implements DelegationDateService {
     ItemRepository itemRepository;
 
     @Override
-    public DelegationDate saveArrivalDate(DelegationDate delegationDate) {
+    public DelegationDate saveDelegationDate(DelegationDate delegationDate) {
         Optional<DelegationDate> searchedDateArrival = delegationDateRepository.findByDate(delegationDate.getDate());
         if (searchedDateArrival.isPresent()) return null;
         List<ListItem> arrivalItemList = delegationDate.getItems();
@@ -34,5 +34,10 @@ public class DelegationDateServiceImpl implements DelegationDateService {
             }
         });
         return delegationDateRepository.save(delegationDate);
+    }
+
+    @Override
+    public Optional<DelegationDate> getDelegationDateByDate(DelegationDate delegationDate) {
+        return delegationDateRepository.findByDate(delegationDate.getDate());
     }
 }

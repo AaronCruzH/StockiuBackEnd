@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/ArrivalDate")
 public class ArrivalDateController {
@@ -20,6 +22,9 @@ public class ArrivalDateController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Object saveArrivalDate(@RequestBody ArrivalDate arrivalDate) throws JsonProcessingException {
+        Optional<ArrivalDate> searchedArrivalDate = arrivalDateService.getArrivalDateByDate(arrivalDate);
+        if (searchedArrivalDate.isPresent()) return objectMapper.readValue("{\"Error Message\":\"Error\"}", new TypeReference<Object>() {
+        });
         return objectMapper.readValue(arrivalDateService.saveArrivalDate(arrivalDate).toJSONString(), new TypeReference<Object>(){});
     }
 }
