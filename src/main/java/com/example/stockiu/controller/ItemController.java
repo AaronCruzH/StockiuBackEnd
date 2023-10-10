@@ -22,4 +22,13 @@ public class ItemController {
     public Item saveItem(@RequestBody Item item){
         return itemService.saveItem(item);
     }
+
+    @GetMapping("/{id}")
+    public Item getItem(@PathVariable Long id) { return itemService.fetchItem(id); }
+
+    @PutMapping
+    public Item updateItem(@RequestBody Item item) { return itemService.saveItem(item); }
+
+    @DeleteMapping("/{id}")
+    public Object deleteItem(@PathVariable Long id) { itemService.deleteItem(id); return "{\"message\":\"OK\"}"; }
 }
