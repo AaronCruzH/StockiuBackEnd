@@ -15,19 +15,19 @@ public class BrandItemsServiceImpl implements BrandItemsService {
     BrandItemsRepository brandItemsRepository;
 
     @Override
-    public void saveBrandItems(String brand, String itemId) {
+    public void saveBrandItems(String brand, String itemId, String itemPackage) {
 
         Optional<BrandItems> optionalBrandItems = brandItemsRepository.findByBrand(brand);
         if ( optionalBrandItems.isPresent() ) {
             BrandItems brandItems = optionalBrandItems.get();
             String itemIds = brandItems.getItemIds();
-            if ( !itemIds.contains("\"" + itemId + "\"") ) {
+            if ( !itemIds.contains("\"itemId\":\"" + itemId + "\"") ) {
                 itemIds = itemIds.substring(0, itemIds.length() -1);
-                itemIds += ", \"" + itemId + "\"]";
+                itemIds += ", {\"itemId\":\"" + itemId + "\",\"itemPackage\":\"" + itemPackage + "\"}]";
                 brandItems.setItemIds(itemIds);
             }
         } else {
-            brandItemsRepository.save(new BrandItems(brand, "[\"" + itemId + "\"]"));
+            brandItemsRepository.save(new BrandItems(brand, "[{\"itemId\":\"" + itemId + "\",\"itemPackage\":\"" + itemPackage + "\"}]"));
         }
 
     }
