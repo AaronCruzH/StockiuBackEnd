@@ -31,7 +31,7 @@ public class ArrivalDateTest {
 
         ArrivalDate arrivalDate = new ArrivalDate();
         arrivalDate.setDate(localDateTime);
-        arrivalDate.setWarehouseManagerId("000001");
+//        arrivalDate.setWarehouseManagerId("000001");
         arrivalDate.setItems(items);
 
         ObjectMapper objectMapper = new ObjectMapper();

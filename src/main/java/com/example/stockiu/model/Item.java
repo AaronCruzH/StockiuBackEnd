@@ -2,20 +2,18 @@ package com.example.stockiu.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 @Entity
 @Table(name = "item")
 public class Item {
 
     @Id
 //    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
-
-    @Column(name = "item_package")
-    private String itemPackage;
-
-    @Column(name = "measure_unit", nullable = false, length = 10)
-    private String measureUnit;
+    private String id;
 
     @Column(name = "amount", nullable = false)
     private Float amount;
@@ -23,28 +21,12 @@ public class Item {
     @Column(name = "data", columnDefinition = "json", nullable = false, length = 99)
     private String data;
 
-    public Integer getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(String id) {
         this.id = id;
-    }
-
-    public String getItemPackage() {
-        return itemPackage;
-    }
-
-    public void setItemPackage(String itemPackage) {
-        this.itemPackage = itemPackage;
-    }
-
-    public String getMeasureUnit() {
-        return measureUnit;
-    }
-
-    public void setMeasureUnit(String measureUnit) {
-        this.measureUnit = measureUnit;
     }
 
     public Float getAmount() {
@@ -63,7 +45,31 @@ public class Item {
         this.data = data;
     }
 
-    public String toJSONString() {
-        return "{\"id\":"+this.id+",\"itemPackage\":"+this.itemPackage+",\"measureUnit\":\""+this.measureUnit+"\",\"amount\":"+this.amount+",\"data\":"+this.data+"}";
+    public List<String> extractFacts() {
+        Pattern pattern = Pattern.compile("\"fact\":\"(.*?)\"");
+        Matcher matcher = pattern.matcher(data);
+        List<String> factsList = new ArrayList<>();
+
+        while (matcher.find()) {
+            String fact = matcher.group(1);
+            factsList.add(fact);
+        }
+
+        return factsList;
+
+//        return factsList.toArray(new String[0]);
+    }
+
+    public List<String> extractDescriptions() {
+        Pattern pattern = Pattern.compile("\"description\":\"(.*?)\"");
+        Matcher matcher = pattern.matcher(data);
+        List<String> descriptionsList = new ArrayList<>();
+
+        while (matcher.find()) {
+            String description = matcher.group(1);
+            descriptionsList.add(description);
+        }
+
+        return descriptionsList;
     }
 }

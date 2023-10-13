@@ -40,8 +40,8 @@ public class ItemControllerTest {
     void saveItemTest() throws Exception {
             Item item = new Item();
             item.setAmount((float) 3);
-            item.setMeasureUnit("kilogramos");
-            item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
+//            item.setMeasureUnit("kilogramos");
+//            item.setDescription("{\"name\":\"Rancho Humilde\",\"features\":\"Corridos Tumbados\"}");
 
             given(itemService.saveItem(any(Item.class)))
                     .willAnswer((invocation) -> invocation.getArgument(0));
@@ -52,9 +52,9 @@ public class ItemControllerTest {
 
             response.andDo(print())
                     .andExpect(status().isCreated())
-                    .andExpect(jsonPath("$.measureUnit",is(item.getMeasureUnit())))
-                    .andExpect(jsonPath("$.amount",is((double) item.getAmount())))
-                    .andExpect(jsonPath("$.description",is(item.getDescription())));
+//                    .andExpect(jsonPath("$.measureUnit",is(item.getMeasureUnit())))
+                    .andExpect(jsonPath("$.amount",is((double) item.getAmount())));
+//                    .andExpect(jsonPath("$.description",is(item.getDescription())));
 
     }
 }

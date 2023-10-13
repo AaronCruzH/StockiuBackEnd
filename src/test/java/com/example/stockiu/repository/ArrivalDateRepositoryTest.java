@@ -27,7 +27,7 @@ public class ArrivalDateRepositoryTest {
         arrivalDate = new ArrivalDate();
         arrivalDate.setDate(LocalDateTime.now());
         arrivalDate.setItems("[{\"id\":3,\"amount\":3.333}]");
-        arrivalDate.setWarehouseManagerId("000001");
+//        arrivalDate.setWarehouseManagerId("000001");
         ArrivalDate savedArrivalDate = arrivalDateRepository.save(arrivalDate);
 
         ObjectMapper objectMapper = new ObjectMapper();

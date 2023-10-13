@@ -41,13 +41,13 @@ public class ArrivalDateServiceTest {
     void setup() {
         item1 = new Item();
         item1.setAmount(30F);
-        item1.setMeasureUnit("kilogramos");
-        item1.setDescription("{\"name\":\"Escoba\"}");
+//        item1.setMeasureUnit("kilogramos");
+//        item1.setDescription("{\"name\":\"Escoba\"}");
 
         item2 = new Item();
         item2.setAmount(60F);
-        item2.setMeasureUnit("kilogramos");
-        item2.setDescription("{\"name\":\"Fregona\"}");
+//        item2.setMeasureUnit("kilogramos");
+//        item2.setDescription("{\"name\":\"Fregona\"}");
 
         // Guardar los dos items en la base de datos
         given(itemRepository.save(item1)).willReturn(item1);
@@ -56,7 +56,7 @@ public class ArrivalDateServiceTest {
         // Configurar el ArrivalDate con los items guardados
         arrivalDate = new ArrivalDate();
         arrivalDate.setDate(LocalDateTime.now());
-        arrivalDate.setWarehouseManagerId("000001");
+//        arrivalDate.setWarehouseManagerId("000001");
         arrivalDate.setItems("[{\"id\":1,\"amount\":30},{\"id\":2,\"amount\":60}]");
     }
 
