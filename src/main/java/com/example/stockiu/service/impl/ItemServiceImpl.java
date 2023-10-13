@@ -3,7 +3,7 @@ package com.example.stockiu.service.impl;
 import com.example.stockiu.model.Item;
 import com.example.stockiu.repository.ItemRepository;
 import com.example.stockiu.service.BrandItemsService;
-import com.example.stockiu.service.DepartmentBrandsService;
+import com.example.stockiu.service.ItemDepartmentsService;
 import com.example.stockiu.service.ItemBrandsService;
 import com.example.stockiu.service.ItemService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +17,7 @@ public class ItemServiceImpl implements ItemService {
     private ItemRepository itemRepository;
 
     @Autowired
-    private DepartmentBrandsService departmentBrandsService;
+    private ItemDepartmentsService itemDepartmentsService;
 
     @Autowired
     private ItemBrandsService itemBrandsService;
@@ -35,9 +35,9 @@ public class ItemServiceImpl implements ItemService {
         String itemName = itemDescriptions.get(itemFacts.indexOf("Nombre"));
         String brand = itemDescriptions.get(itemFacts.indexOf("Marca"));
 
-        departmentBrandsService.saveDepartmentBrand(department, itemName);
+        itemDepartmentsService.saveDepartmentBrand(department, itemName);
         itemBrandsService.saveItemBrand(itemName, brand);
-        brandItemsService.saveBrandItems( brand, item.getId(), itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")) );
+        brandItemsService.saveBrandItems( brand, item.getId(), itemName, itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")) );
 
         return itemRepository.save(item);
     }

@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "item_name")
+@Table(name = "item_brands")
 public class ItemBrands {
 
     @Id

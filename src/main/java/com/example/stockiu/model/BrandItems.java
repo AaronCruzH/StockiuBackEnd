@@ -1,23 +1,28 @@
 package com.example.stockiu.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name = "brands")
+@Table(name = "brand_items")
 public class BrandItems {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "brand")
     private String brand;
 
-    @Column(name = "item_ids", columnDefinition = "json")
-    private String itemIds;
+    @Column(name = "item_name")
+    private String itemName;
 
-    public BrandItems(String brand, String itemIds) {
+    @Column(name = "item_info", columnDefinition = "json")
+    private String itemInfo;
+
+    public BrandItems(String brand, String itemName, String itemInfo) {
         this.brand = brand;
-        this.itemIds = itemIds;
+        this.itemName = itemName;
+        this.itemInfo = itemInfo;
     }
 
     public BrandItems() {
@@ -32,11 +37,19 @@ public class BrandItems {
         this.brand = brand;
     }
 
-    public String getItemIds() {
-        return itemIds;
+    public String getItemName() {
+        return itemName;
     }
 
-    public void setItemIds(String itemIds) {
-        this.itemIds = itemIds;
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
+    }
+
+    public String getItemInfo() {
+        return itemInfo;
+    }
+
+    public void setItemInfo(String itemIds) {
+        this.itemInfo = itemIds;
     }
 }

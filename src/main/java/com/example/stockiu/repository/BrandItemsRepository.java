@@ -8,6 +8,6 @@ import java.util.Optional;
 
 public interface BrandItemsRepository extends JpaRepository<BrandItems, Long> {
 
-    @Query("SELECT b FROM BrandItems b WHERE b.brand = ?1")
-    Optional<BrandItems> findByBrand(String brand);
+    @Query("SELECT b FROM BrandItems b WHERE b.brand = ?1 AND b.itemName = ?2")
+    Optional<BrandItems> findByBrandAndItemName(String brand, String itemName);
 }

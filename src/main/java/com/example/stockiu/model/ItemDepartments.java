@@ -6,8 +6,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "department")
-public class DepartmentBrands {
+@Table(name = "item_departments")
+public class ItemDepartments {
 
     @Id
     private String departmentName;
@@ -15,12 +15,12 @@ public class DepartmentBrands {
     @Column(name = "item_names", columnDefinition = "json")
     private String itemNames;
 
-    public DepartmentBrands(String departmentName, String itemNames) {
+    public ItemDepartments(String departmentName, String itemNames) {
         this.departmentName = departmentName;
         this.itemNames = itemNames;
     }
 
-    public DepartmentBrands() {
+    public ItemDepartments() {
 
     }
 

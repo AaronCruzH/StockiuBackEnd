@@ -1,5 +1,5 @@
 package com.example.stockiu.service;
 
-public interface DepartmentBrandsService {
+public interface ItemDepartmentsService {
     void saveDepartmentBrand(String department, String itemName);
 }
