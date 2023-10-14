@@ -6,6 +6,7 @@ import com.example.stockiu.service.BrandItemsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -30,6 +31,11 @@ public class BrandItemsServiceImpl implements BrandItemsService {
             brandItemsRepository.save(new BrandItems(brand, itemName, "[{\"itemId\":\"" + itemId + "\",\"itemPackage\":\"" + itemPackage + "\"}]"));
         }
 
+    }
+
+    @Override
+    public List<BrandItems> fetchBrandItemsByItemName(String itemName) {
+        return brandItemsRepository.findAllByItemName(itemName);
     }
 
 }
