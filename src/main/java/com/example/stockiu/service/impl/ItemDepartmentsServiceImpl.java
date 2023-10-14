@@ -6,6 +6,7 @@ import com.example.stockiu.service.ItemDepartmentsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -30,6 +31,11 @@ public class ItemDepartmentsServiceImpl implements ItemDepartmentsService {
             itemDepartmentsRepository.save(new ItemDepartments(department, "[\"" + itemName + "\"]"));
         }
 
+    }
+
+    @Override
+    public List<ItemDepartments> fetchItemDepartments() {
+        return itemDepartmentsRepository.findAll();
     }
 
 }
