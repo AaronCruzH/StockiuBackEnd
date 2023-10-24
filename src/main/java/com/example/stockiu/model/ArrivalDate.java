@@ -9,12 +9,19 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.hibernate.annotations.CreationTimestamp;
+import org.springframework.data.annotation.CreatedDate;
 
 @Entity
 @Table(name = "arrival_date")
 public class ArrivalDate {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @CreationTimestamp
+    @CreatedDate
     @Column(name = "date", nullable = false)
     private LocalDateTime date;
 
@@ -33,22 +40,12 @@ public class ArrivalDate {
         this.date = date;
     }
 
-    public List<ListItem> getItems() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            return objectMapper.readValue(this.items, new TypeReference<List<ListItem>>() {});
-        } catch (IOException e) {
-            throw new RuntimeException("Unable to deserialize items", e);
-        }
+    public String getItems() {
+        return this.items;
     }
 
-    public void setItems(List<ListItem> items) {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            this.items = objectMapper.writeValueAsString(items);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Unable to serialize items", e);
-        }
+    public void setItems(String items) {
+        this.items = items;
     }
 
     public WarehouseManager getWarehouseManager() {
@@ -57,10 +54,6 @@ public class ArrivalDate {
 
     public void setWarehouseManager(WarehouseManager warehouseManager) {
         this.warehouseManager = warehouseManager;
-    }
-
-    public void setItems(String items) {
-        this.items = items;
     }
 
     public String toJSONString() {

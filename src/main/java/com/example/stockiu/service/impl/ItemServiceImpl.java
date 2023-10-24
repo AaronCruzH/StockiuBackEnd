@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ItemServiceImpl implements ItemService {
@@ -28,6 +29,9 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public Item saveItem(Item item) {
 
+        Optional<Item> optionalItem = itemRepository.getItemById(item.getId());
+        if (optionalItem.isPresent()) return new Item();
+
         List<String> itemFacts = item.extractFacts();
         List<String> itemDescriptions = item.extractDescriptions();
 
@@ -37,7 +41,7 @@ public class ItemServiceImpl implements ItemService {
 
         itemDepartmentsService.saveDepartmentBrand(department, itemName);
         itemBrandsService.saveItemBrand(itemName, brand);
-        brandItemsService.saveBrandItems( brand, item.getId(), itemName, itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")) );
+        brandItemsService.saveBrandItems( brand, item.getId(), itemName, itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")), 0 );
 
         return itemRepository.save(item);
     }
@@ -45,6 +49,15 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public Item fetchItem(Long id) {
         return (itemRepository.findById(id)).get();
+    }
+
+    @Override
+    public Integer udpateAmount(String id, Integer amount) {
+        Optional<Item> optionalItem = itemRepository.getItemById(id);
+        if (optionalItem.isEmpty()) return null;
+        Item item = optionalItem.get();
+        item.setAmount(item.getAmount() + amount);
+        return item.getAmount();
     }
 
     @Override

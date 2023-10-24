@@ -38,6 +38,6 @@ public class ArrivalDateTest {
 
         String expectedJSONString = "{\"date\":\"" + localDateTime + "\",\"items\":" + objectMapper.writeValueAsString(items) + ",\"warehouseManagerId\":\"000001\"}";
 
-        assertEquals(expectedJSONString, arrivalDate.toJSONString());
+        assertEquals(expectedJSONString, arrivalDate.getDate());
     }
 }

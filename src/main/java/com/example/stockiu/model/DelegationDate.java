@@ -33,23 +33,23 @@ public class DelegationDate {
         this.date = date;
     }
 
-    public List<ListItem> getItems() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            return objectMapper.readValue(this.items, new TypeReference<List<ListItem>>() {});
-        } catch (IOException e) {
-            throw new RuntimeException("Unable to deserialize items", e);
-        }
-    }
-
-    public void setItems(List<ListItem> items) {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            this.items = objectMapper.writeValueAsString(items);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Unable to serialize items", e);
-        }
-    }
+//    public List<ListItem> getItems() {
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        try {
+//            return objectMapper.readValue(this.items, new TypeReference<List<ListItem>>() {});
+//        } catch (IOException e) {
+//            throw new RuntimeException("Unable to deserialize items", e);
+//        }
+//    }
+//
+//    public void setItems(List<ListItem> items) {
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        try {
+//            this.items = objectMapper.writeValueAsString(items);
+//        } catch (JsonProcessingException e) {
+//            throw new RuntimeException("Unable to serialize items", e);
+//        }
+//    }
 
     public WarehouseManager getWarehouseManager() {
         return warehouseManager;

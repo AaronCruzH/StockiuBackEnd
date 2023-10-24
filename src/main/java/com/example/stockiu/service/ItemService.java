@@ -7,5 +7,7 @@ public interface ItemService {
 
     Item fetchItem(Long id);
 
+    Integer udpateAmount(String id, Integer amount);
+
     void deleteItem(Long id);
 }

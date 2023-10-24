@@ -21,10 +21,11 @@ public class ArrivalDateController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Object saveArrivalDate(@RequestBody ArrivalDate arrivalDate) throws JsonProcessingException {
-        Optional<ArrivalDate> searchedArrivalDate = arrivalDateService.getArrivalDateByDate(arrivalDate);
-        if (searchedArrivalDate.isPresent()) return objectMapper.readValue("{\"Error Message\":\"Error\"}", new TypeReference<Object>() {
-        });
-        return objectMapper.readValue(arrivalDateService.saveArrivalDate(arrivalDate).toJSONString(), new TypeReference<Object>(){});
+    public Object saveArrivalDate(@RequestBody ArrivalDate arrivalDate) {
+        return arrivalDateService.saveArrivalDate(arrivalDate);
+//        Optional<ArrivalDate> searchedArrivalDate = arrivalDateService.getArrivalDateByDate(arrivalDate);
+//        if (searchedArrivalDate.isPresent()) return objectMapper.readValue("{\"Error Message\":\"Error\"}", new TypeReference<Object>() {
+//        });
+//        return objectMapper.readValue(arrivalDateService.saveArrivalDate(arrivalDate).toJSONString(), new TypeReference<Object>(){});
     }
 }

@@ -16,7 +16,7 @@ public class Item {
     private String id;
 
     @Column(name = "amount", nullable = false)
-    private Float amount;
+    private Integer amount;
 
     @Column(name = "data", columnDefinition = "json", nullable = false, length = 99)
     private String data;
@@ -29,11 +29,11 @@ public class Item {
         this.id = id;
     }
 
-    public Float getAmount() {
+    public Integer getAmount() {
         return amount;
     }
 
-    public void setAmount(Float amount) {
+    public void setAmount(Integer amount) {
         this.amount = amount;
     }
 
