@@ -16,18 +16,15 @@ public class BrandItemsServiceImpl implements BrandItemsService {
     BrandItemsRepository brandItemsRepository;
 
     @Override
-    public void saveBrandItems(String brand, String itemId, String itemName, String itemPackage, Integer amount) {
+    public void saveBrandItems(String brand, String itemName, String itemId, String itemPackage) {
         Optional<BrandItems> optionalBrandItems = brandItemsRepository.findByBrandAndItemName(brand, itemName);
         if ( optionalBrandItems.isPresent() ) {
+//            Optional<Item> optionalItem = itemS
             BrandItems brandItems = optionalBrandItems.get();
-            String itemIds = brandItems.getItemInfo();
-            if ( !itemIds.contains("\"itemId\": \"" + itemId + "\"") ) {
-                itemIds = itemIds.substring(0, itemIds.length() -1);
-                itemIds += ", {\"itemId\":\"" + itemId + "\",\"amount\":" + amount + ",\"itemPackage\":\"" + itemPackage + "\"}]";
-                brandItems.setItemInfo(itemIds);
-            }
+            String itemInfo = brandItems.getItemInfo();
+            brandItems.setItemInfo(itemInfoSerializer(itemInfo, itemId, itemPackage));
         } else {
-            brandItemsRepository.save(new BrandItems(brand, itemName, "[{\"itemId\":\"" + itemId + "\",\"amount\":" + amount + ",\"itemPackage\":\"" + itemPackage + "\"}]"));
+            brandItemsRepository.save(new BrandItems(brand, itemName, "[{\"itemId\":\"" + itemId + "\",\"amount\":0" + ",\"itemPackage\":\"" + itemPackage + "\"}]"));
         }
     }
 
@@ -37,19 +34,15 @@ public class BrandItemsServiceImpl implements BrandItemsService {
     }
 
     @Override
-    public String increaseItemAmount(String itemBrand, String itemName, String itemId, Integer amount) {
-        Optional<BrandItems> optionalBrandItems = brandItemsRepository.findByBrandAndItemName(itemBrand, itemName);
-        if (optionalBrandItems.isPresent()) {
-            BrandItems brandItems = optionalBrandItems.get();
-            String[] splittedString = brandItems.getItemInfo().split((", \"itemId\": \"1\""));
-            String finalString = "";
-            for (String str: splittedString) {
-                finalString += str;
-                System.out.println(str);
-            }
-            return finalString;
-        }
-        return "";
+    public Optional<BrandItems> fetchBrandItemsByBrandAndName(String itemBrand, String itemName) {
+        return brandItemsRepository.findByBrandAndItemName(itemBrand, itemName);
     }
 
+    private String itemInfoSerializer(String itemInfo, String itemId, String itemPackage) {
+        if (itemInfo.equals("[]")) return "[{\"itemId\":\"" + itemId + "\",\"amount\":0" + ",\"itemPackage\":\"" + itemPackage + "\"}]";
+        if ( itemInfo.contains("\"itemId\": \"" + itemId + "\"") ) return itemInfo;
+        itemInfo = itemInfo.substring(0, itemInfo.length() -1);
+        itemInfo += ", {\"itemId\":\"" + itemId + "\",\"amount\":0" + ",\"itemPackage\":\"" + itemPackage + "\"}]";
+        return itemInfo;
+    }
 }

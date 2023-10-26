@@ -1,6 +1,8 @@
 package com.example.stockiu.service.impl;
 
 import com.example.stockiu.model.ArrivalDate;
+import com.example.stockiu.model.BrandItems;
+import com.example.stockiu.model.Item;
 import com.example.stockiu.repository.ArrivalDateRepository;
 import com.example.stockiu.service.ArrivalDateService;
 import com.example.stockiu.service.BrandItemsService;
@@ -37,22 +39,34 @@ public class ArrivalDateServiceImpl implements ArrivalDateService {
 
         while (matcher.find()) {
             String jsonObject = matcher.group();
-            String id = extractValue(jsonObject, "id");
+            String itemId = extractValue(jsonObject, "id");
             String brand = extractValue(jsonObject, "brand");
             String name = extractValue(jsonObject, "name");
             String strAmount = extractValue(jsonObject, "amount");
 
             if (
-                Objects.equals(id, "")
+                Objects.equals(itemId, "")
                 || Objects.equals(brand, "")
                 || Objects.equals(name, "")
                 || Objects.equals(strAmount, "")
             ) return null;
 
-            Integer amount = itemService.udpateAmount( id, Integer.parseInt(strAmount));
-            brandItemsService.increaseItemAmount(brand, name, id, amount);
-//            String[] values = {id, brand, name, amount};
-//            jsonArray.add(values);
+            Optional<BrandItems> optionalBrandItems = brandItemsService.fetchBrandItemsByBrandAndName(brand, name);
+            if (optionalBrandItems.isPresent()) {
+                Item item = itemService.fetchItem(itemId);
+                int amount = item.getAmount() + Integer.parseInt(strAmount);
+                BrandItems brandItems = optionalBrandItems.get();
+                String[] splittedString = brandItems.getItemInfo().split((", \"itemId\": \"" + itemId + "\""));
+                int spaceIndex = splittedString[0].length() - 1;
+                while (spaceIndex >= 0 && splittedString[0].charAt(spaceIndex) != ' ') spaceIndex--;
+                splittedString[0] = splittedString[0].substring(0, spaceIndex) + amount;
+                item.setAmount(amount);
+                String finalString = "";
+                for (String str: splittedString) {
+                    finalString += str;
+                }
+                brandItems.setItemInfo(finalString);
+            }
         }
 
         return arrivalDateRepository.save(arrivalDate);

@@ -24,7 +24,7 @@ public class ItemController {
     }
 
     @GetMapping("/{id}")
-    public Item getItem(@PathVariable Long id) { return itemService.fetchItem(id); }
+    public Item getItem(@PathVariable String id) { return itemService.fetchItem(id); }
 
     @PutMapping
     public Item updateItem(@RequestBody Item item) { return itemService.saveItem(item); }

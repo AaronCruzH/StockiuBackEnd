@@ -41,23 +41,16 @@ public class ItemServiceImpl implements ItemService {
 
         itemDepartmentsService.saveDepartmentBrand(department, itemName);
         itemBrandsService.saveItemBrand(itemName, brand);
-        brandItemsService.saveBrandItems( brand, item.getId(), itemName, itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")), 0 );
+        brandItemsService.saveBrandItems( brand, itemName, item.getId(), itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")) );
 
         return itemRepository.save(item);
     }
 
     @Override
-    public Item fetchItem(Long id) {
-        return (itemRepository.findById(id)).get();
-    }
-
-    @Override
-    public Integer udpateAmount(String id, Integer amount) {
+    public Item fetchItem(String id) {
         Optional<Item> optionalItem = itemRepository.getItemById(id);
         if (optionalItem.isEmpty()) return null;
-        Item item = optionalItem.get();
-        item.setAmount(item.getAmount() + amount);
-        return item.getAmount();
+        return optionalItem.get();
     }
 
     @Override
