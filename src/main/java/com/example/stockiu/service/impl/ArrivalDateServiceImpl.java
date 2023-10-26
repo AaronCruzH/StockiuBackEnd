@@ -56,10 +56,11 @@ public class ArrivalDateServiceImpl implements ArrivalDateService {
                 Item item = itemService.fetchItem(itemId);
                 int amount = item.getAmount() + Integer.parseInt(strAmount);
                 BrandItems brandItems = optionalBrandItems.get();
-                String[] splittedString = brandItems.getItemInfo().split((", \"itemId\": \"" + itemId + "\""));
+                String itemIdSplitter = ", \"itemId\": \"" + itemId + "\"";
+                String[] splittedString = brandItems.getItemInfo().split(itemIdSplitter);
                 int spaceIndex = splittedString[0].length() - 1;
                 while (spaceIndex >= 0 && splittedString[0].charAt(spaceIndex) != ' ') spaceIndex--;
-                splittedString[0] = splittedString[0].substring(0, spaceIndex) + amount;
+                splittedString[0] = splittedString[0].substring(0, spaceIndex) + amount + itemIdSplitter;
                 item.setAmount(amount);
                 String finalString = "";
                 for (String str: splittedString) {
