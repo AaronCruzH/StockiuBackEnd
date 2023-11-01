@@ -50,7 +50,8 @@ public class StockiuApplication {
 			registry.addMapping("/api/**")
 					.allowedOrigins("http://localhost:8081")
 					.allowedMethods("GET", "POST", "PUT", "DELETE")
-					.allowedHeaders("Authorization");
+					.allowCredentials(true);
+//					.allowedHeaders("Authorization");
 		}
 	}
 

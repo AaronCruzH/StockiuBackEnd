@@ -10,9 +10,6 @@ import com.example.stockiu.service.ItemService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -45,10 +42,10 @@ public class ArrivalDateServiceImpl implements ArrivalDateService {
             String strAmount = extractValue(jsonObject, "amount");
 
             if (
-                Objects.equals(itemId, "")
-                || Objects.equals(brand, "")
-                || Objects.equals(name, "")
-                || Objects.equals(strAmount, "")
+                itemId.isBlank()
+                || brand.isBlank()
+                || name.isBlank()
+                || strAmount.isBlank()
             ) return null;
 
             Optional<BrandItems> optionalBrandItems = brandItemsService.fetchBrandItemsByBrandAndName(brand, name);

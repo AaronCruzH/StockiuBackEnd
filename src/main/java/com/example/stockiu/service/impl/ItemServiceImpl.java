@@ -54,6 +54,11 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
+    public List<Item> fetchItemByDescription(String description) {
+        return itemRepository.findItemsByDescription(description);
+    }
+
+    @Override
     public void deleteItem(Long id) {
         itemRepository.deleteById(id);
     }
