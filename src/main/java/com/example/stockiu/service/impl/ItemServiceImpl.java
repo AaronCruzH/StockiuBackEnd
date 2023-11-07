@@ -28,20 +28,20 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public Item saveItem(Item item) {
-
+        item.setAmount(0);
         Optional<Item> optionalItem = itemRepository.getItemById(item.getId());
         if (optionalItem.isPresent()) return new Item();
 
         List<String> itemFacts = item.extractFacts();
         List<String> itemDescriptions = item.extractDescriptions();
 
-        String department = itemDescriptions.get(itemFacts.indexOf("Sección"));
-        String itemName = itemDescriptions.get(itemFacts.indexOf("Nombre"));
-        String brand = itemDescriptions.get(itemFacts.indexOf("Marca"));
+        String department = itemDescriptions.get(itemFacts.indexOf("department"));
+        String itemName = itemDescriptions.get(itemFacts.indexOf("name"));
+        String brand = itemDescriptions.get(itemFacts.indexOf("brand"));
 
         itemDepartmentsService.saveDepartmentBrand(department, itemName);
         itemBrandsService.saveItemBrand(itemName, brand);
-        brandItemsService.saveBrandItems( brand, itemName, item.getId(), itemDescriptions.get(itemFacts.indexOf("Contenido")) + " " + itemDescriptions.get(itemFacts.indexOf("Presentación")) );
+        brandItemsService.saveBrandItems( brand, itemName, item.getId(), itemDescriptions.get(itemFacts.indexOf("packageUnit")) + " " + itemDescriptions.get(itemFacts.indexOf("packageAmount")) );
 
         return itemRepository.save(item);
     }

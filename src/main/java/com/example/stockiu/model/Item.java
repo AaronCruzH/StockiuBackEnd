@@ -1,6 +1,7 @@
 package com.example.stockiu.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +20,7 @@ public class Item {
     private Integer amount;
 
     @Column(name = "data", columnDefinition = "json", nullable = false, length = 99)
+
     private String data;
 
     public String getId() {
