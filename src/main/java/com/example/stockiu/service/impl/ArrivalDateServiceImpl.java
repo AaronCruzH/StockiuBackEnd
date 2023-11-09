@@ -10,6 +10,7 @@ import com.example.stockiu.service.ItemService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -82,5 +83,10 @@ public class ArrivalDateServiceImpl implements ArrivalDateService {
     @Override
     public Optional<ArrivalDate> getArrivalDateByDate(ArrivalDate arrivalDate) {
         return arrivalDateRepository.findByDate(arrivalDate.getDate());
+    }
+
+    @Override
+    public List<ArrivalDate> fetchArrivalDates() {
+        return arrivalDateRepository.findAll();
     }
 }

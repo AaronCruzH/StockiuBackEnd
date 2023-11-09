@@ -41,7 +41,7 @@ public class ItemServiceImpl implements ItemService {
 
         itemDepartmentsService.saveDepartmentBrand(department, itemName);
         itemBrandsService.saveItemBrand(itemName, brand);
-        brandItemsService.saveBrandItems( brand, itemName, item.getId(), itemDescriptions.get(itemFacts.indexOf("packageUnit")) + " " + itemDescriptions.get(itemFacts.indexOf("packageAmount")) );
+        brandItemsService.saveBrandItems( brand, itemName, item.getId(), itemDescriptions.get(itemFacts.indexOf("packageAmount")) + " " + itemDescriptions.get(itemFacts.indexOf("packageUnit")) );
 
         return itemRepository.save(item);
     }

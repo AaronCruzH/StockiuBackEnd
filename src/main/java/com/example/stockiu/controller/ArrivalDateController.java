@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -27,5 +28,12 @@ public class ArrivalDateController {
 //        if (searchedArrivalDate.isPresent()) return objectMapper.readValue("{\"Error Message\":\"Error\"}", new TypeReference<Object>() {
 //        });
 //        return objectMapper.readValue(arrivalDateService.saveArrivalDate(arrivalDate).toJSONString(), new TypeReference<Object>(){});
+    }
+
+    @GetMapping
+    public Object getArrivalDates() {
+        List<ArrivalDate> arrivalDateList = arrivalDateService.fetchArrivalDates();
+        for(ArrivalDate arrivalDate: arrivalDateList) System.out.println(arrivalDate.getItems());
+        return arrivalDateList;
     }
 }

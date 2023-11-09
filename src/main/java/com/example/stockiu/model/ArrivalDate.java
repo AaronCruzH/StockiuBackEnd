@@ -28,7 +28,7 @@ public class ArrivalDate {
     @Column(name = "items", columnDefinition = "json", nullable = false)
     private String items;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "warehouse_manager_id", referencedColumnName = "id")
     private WarehouseManager warehouseManager;
 
